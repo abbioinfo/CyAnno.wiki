@@ -1,1 +1,0 @@
-# CyAnno: Getting started
