@@ -103,7 +103,7 @@ Warning: When using loadModel=True and loadSession='[path of the directory with 
 ### **_Method_**
 One of the most important argument in CyAnno is 'method' argument, which helps the user decide ML algorithm to learn the features of cell types. CyAnno offers three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. If time is not a constraint, we recommend method='e' otherwise method='x' should be good for most of the studies.  
 
-### Starting CyAnno
+## Starting CyAnno
 Once all the required parameters and arguments, including path to the input, are specified in 'CyAnno.py', CyAnno can be executed from the working directory as:
 
 ```
