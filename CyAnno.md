@@ -97,12 +97,12 @@ Warning: When using loadModel=True and loadSession='[path of the directory with 
 ```
 
 ### Starting CyAnno
-Once all the required parameters and arguments, including path to the input are specified in 'CyAnno.py', CyAnno can be executed as:
+Once all the required parameters and arguments, including path to the input, are specified in 'CyAnno.py', CyAnno can be executed from the working directory as:
 
 ```
 python CyAnno.py
 ```
-
+Please make sure that all the FCS/CSV and input files are accessible from the working directory
 ### Methods
 CyAnno uses three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. 
 
