@@ -13,7 +13,7 @@ Using state-of-the-art machine learning algorithms, CyAnno will learn the marker
 
 3. The **_unlabelled pool of live cells_** must be generated under the same settings, as live cell pool of the training dataset.
 
-4. You may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells need to predicted for downstream analysis.
+4. A unique advantage of CyAnno is that, you may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells need to predicted for downstream analysis.
 
 
 ## Inputs and file format
