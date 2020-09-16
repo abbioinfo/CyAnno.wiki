@@ -84,7 +84,7 @@ Findungated = True  		## Logical; if True then 'ungated' cells will be predicted
 						
 normalizeCell=True 		## Logical; if True arcsine transformation with the cofactor (set in next parameter) will we used to normalize both the hand-gated and unlabeled cell expression files.
 
-cofactor=5.0 			## valid only when normalizecell == True; this is the cofactor for arcsin transformation of raw expression values.
+cofactor=5.0 			## valid only when normalizecell = True; this is the cofactor for arcsin transformation of raw expression values.
 
 header = 'infer' 		## 'infer' or 'None' ; does all the input csv files (LiveFileinfo, unlabelledDataset and handgatedFileinfo) contain header. infer means 'yes' otherwise its None.
 
