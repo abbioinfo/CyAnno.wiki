@@ -111,6 +111,13 @@ python CyAnno.py
 ```
 Please make sure that all the FCS/CSV and input files are accessible from the working directory
 
+## Execution Time
+Execution time depends upon Method used for training the cell type model. For the ensemble method (='e') execution time can reach up to an hour per cell type. For faster execution, we recommend XGboost method (='x') which usually takes a few minutes for training the model. However, the overall execution time also
+depends upon:
+* Number of threads used.
+* Size of the training dataset.
+* Number of cell types. 
+
 
 ## Saving session and reusing CyAnno Models
 Once CyAnno is trained successfully, the output directory ('outdir' argument) contains all the essential models and settings. 
