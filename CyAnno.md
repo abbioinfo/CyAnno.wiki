@@ -13,7 +13,9 @@ Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the m
 
 3. The **_unlabelled pool of live cells_** must be generated under the same settings, as live cell pool of the training dataset.
 
-4. A unique advantage of CyAnno is that, you may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells need to predicted for downstream analysis.
+4. CyAnno prediction accuracy has not been tested on samples with strong stimulation that can lead to aberrant marker expression profile.
+
+5. A unique advantage of CyAnno is that, you may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells need to predicted for downstream analysis.
 
 
 ## Inputs and file format
