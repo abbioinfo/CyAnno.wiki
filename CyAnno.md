@@ -53,7 +53,7 @@ Note: From each training sample, all the given cell types must be hand-gated.
 
 ### Configuring CyAnno parameters
 Fortunately, CyAnno does not require much tuning of the input parameters as it automatically tunes the machine learning hyperparameters it requires for model building. However, you can still customize CyAnno according to your needs by changing the values of the following parameters. 
-All parameters discussed so far need to be set within the [CyAnno.py]() file (included in the package). Open this python script in any text editor (e.g. nano or gedit). 
+All parameters discussed so far need to be set within the [CyAnno.py](https://github.com/abbioinfo/CyAnno/blob/master/CyAnno.py) file (included in the package). Open this python script in any text editor (e.g. nano or gedit). 
 In the editor, change the values of the argument of your choice. These arguments are defined as:
 ```
 ### Muti-Center dataset, included in example directory with CyAnno ###
@@ -97,6 +97,11 @@ Warning: When using loadModel=True and loadSession='[path of the directory with 
 ```
 
 ### Starting CyAnno
+Once all the required parameters and arguments, including path to the input are specified in 'CyAnno.py', CyAnno can be executed as:
+
+```
+python CyAnno.py
+```
 
 ### Methods
 CyAnno uses three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. 
