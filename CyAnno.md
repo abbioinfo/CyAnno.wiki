@@ -3,7 +3,7 @@
 ## Preparing data for analysis
 CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, it is expected you must first hand-gate all the mutually exclusive cell types you want to predict in your study. However, you may only need to hand-gate only a small subset of samples for hand-gating (e.g. one FCS file per cell type from every chosen sample). The choice of samples for hand-gating cell types is important. Ideally, we include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least 3 samples for hand-gating the desired cell types. However, you still have to generate a pool of live cells _for all the samples in your study_ (under the same settings), before choosing a subset of these samples for hand-gating.
  
-Using state-of-the-art machine learning algorithms, CyAnno will learn the marker expression features of every single cell and build a model for each cell type you hand-gated. Once models are built successfully, CyAnno will assign every single cell to one of the given cell type (or ungated cell) in the **_unlabelled pool of live cells_**.
+Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the marker expression features of every single cell and build a model for each cell type you hand-gated. Once models are built successfully, CyAnno will assign every single cell to one of the given cell type (or ungated cell) in the **_unlabelled pool of live cells_**.
 
 ### Key considerations
  
@@ -96,6 +96,9 @@ Warning: When using loadModel=True and loadSession='[path of the directory with 
 
 ```
 
+### Methods
+One of the most important argument in CyAnno is 'method' argument, which helps the user decide ML algorithm to learn the features of cell types. CyAnno offers three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. 
+
 ### Starting CyAnno
 Once all the required parameters and arguments, including path to the input, are specified in 'CyAnno.py', CyAnno can be executed from the working directory as:
 
@@ -103,9 +106,6 @@ Once all the required parameters and arguments, including path to the input, are
 python CyAnno.py
 ```
 Please make sure that all the FCS/CSV and input files are accessible from the working directory
-### Methods
-CyAnno uses three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. 
-
 
 
 ## Saving session and reusing CyAnno Models
