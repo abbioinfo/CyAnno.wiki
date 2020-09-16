@@ -3,7 +3,7 @@
 ## Preparing data for analysis
 CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, it is expected you must first hand-gate all the mutually exclusive cell types you want to predict in your study. However, you may only need to hand-gate only a small subset of samples for hand-gating. The choice of samples for hand-gating cell types is important. Ideally, we include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least 3 samples for hand-gating the desired cell types.
  
-Using state-of-the-art machine learning algorithms, CyAnno will learn the marker expression features of every single cell and build a model for each cell type. Once models are built successfully, CyAnno will assign every single cell to one of the given cell type (or ungated cell) in the unlabelled pool of live cells.   
+Using state-of-the-art machine learning algorithms, CyAnno will learn the marker expression features of every single cell and build a model for each cell type you hand-gated. Once models are built successfully, CyAnno will assign every single cell to one of the given cell type (or ungated cell) in the **_unlabelled pool of live cells_**.
 
 ### Key considerations
  
@@ -11,7 +11,11 @@ Using state-of-the-art machine learning algorithms, CyAnno will learn the marker
 
 2. Once hand-gated, no additional normalization or transformation must be performed on neither hand-gated FCS files nor live-cell pool.
 
-3. You may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells needs to predicted for downstream analysis. 
+3. The **_unlabelled pool of live cells_** must be generated under the same settings, as live cell pool training dataset.
+
+3. You may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells needs to predicted for downstream analysis.
+
+4. 
 
 # Dataset
 It essentially requires three inputs:
