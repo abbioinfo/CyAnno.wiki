@@ -13,7 +13,7 @@ Using state-of-the-art machine learning algorithms, CyAnno will learn the marker
 
 3. The **_unlabelled pool of live cells_** must be generated under the same settings, as live cell pool of the training dataset.
 
-4. You may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells needs to predicted for downstream analysis.
+4. You may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells need to predicted for downstream analysis.
 
 
 ## Inputs and file format
@@ -50,13 +50,57 @@ Note: From each training sample, all the given cell types must be hand-gated.
 
 3. **Lineage markers**: Marker names which were used for manually gating the given cell types.
 
-## Configuring CyAnno parameters
-Fortunately, CyAnno does not require much tuning of the input parameters as it automatically tunes the machine learning hyperparameters it requires for model building. However, you can still customize CyAnno according to your needs by changing the values of the following parameters.
+
+### Configuring CyAnno parameters
+Fortunately, CyAnno does not require much tuning of the input parameters as it automatically tunes the machine learning hyperparameters it requires for model building. However, you can still customize CyAnno according to your needs by changing the values of the following parameters. 
+All parameters discussed so far need to be set within the CyAnno.py file. Open this python script in any text editor (e.g. nano or gedit). 
+In the editor, change the values of the argument of your choice. These arguments are defined as:
+```
+##### Mandatory ######
+handgatedFileinfo='example/Handgated.csv' 		## [Mandatory] hand-gated cells to be used for training
+LiveFileinfo= 'example/LivecellsTraining.csv'    	## [Mandatory] All Live cells of the samples used for handgating (i.e. training)
+unlabelledDataset= 'example/Livecells.csv'    		## [Mandatory] All Live cells to be used for annotation, i.e. for cell type identification
+relevantMarkers = ["0","1","2","3","4","5","6","7"] 	## [Mandatory] lineage markers used for hand-gated; based on column names in FCS/CSV file  
+outdir = 'MultCent' 					## [Mandatory when loadModel=False] user-defined directory name. After successfull execution of CyAnno, this directory would have session files (i.e models_ and others_) and labelled CSV file (*_labelled_expr.csv).
+loadSession = '' 					## [optional; Mandatory when loadModel=True] if the user wants to reuse the previously built models/training, the name of directory having all the session files needs to be provided here.
+
+
+######### Optional #######
+threads = 20 			## (Int) number of available threads to use; set it to -1 if all available threads are to be used
+
+method = 'x'  			## e= ensemble (XGboost+MLP+SVM) ; x = XGboost ; m=Multi-layer-perceptron ; l = multi-LDA; b = best model from x/m/l for each cell type (may use different model for different cell types)
+
+loadModel = False  		## When using previously generated models, this needs to be changed to 'True' and the path of the CyAnno generated output folder needs to be set in the loadSession parameter.
+
+postProbThresh=0.5  		## [0.0 to 1.0] Posterior Prob. threshold; if mLDA method is used then the recommended value is 0.4 else the default 0.5 should be appropriate; for higher stringency increase this threshold (maximum is 1.0)
+
+Findungated = True  		## Logical; if True then 'ungated' cells will be predicted. However, original sample ID (live cells) must be present in LiveFileinfo.
+		    		## if False then any of ungated cells will not be CALCULATED in training/testing (aka model generation);  though they will still be identified/labelled in the unlabeled dataset.
+	            		## [False] if you already have ungated population (as FCS/CSV file(s)) and you don’t want the program to re-calculate the ungated cells then set it to False.
+## Note: In most cases, this should remain set to True. If user already have them in training dataset, Ungated cells will not predicted for those samples.
+						
+normalizeCell=True 		## Logical; if True arcsine transformation with cofactor (set in next parameter) will we used to normalize both the hand-gated and unlabeled cell expression files.
+
+cofactor=5.0 			## valid only when normalizecell == True; this is the cofactor for arcsin transformation of raw expression values.
+
+header = 'infer' 		## 'infer' or 'None' ; does all the input csv files (LiveFileinfo, unlabelledDataset and handgatedFileinfo) contain header. infer means 'yes' otherwise its None.
+
+nlandMarks = 10 		## number of landmarks cells you need from each cell type. [default 10] good enough for most studies; higher value means more neighbouring cells; improves training but reduce execution speed.
+
+cellCount = 20			## For a given cell type, the minimum number of cells that should be present in the entire training dataset.
+
+index_col = False 		## [False or 0; when CSV used instead of FCS] rownames in Marker expression csv file to be considered or not ; 0 means first column will be used for rowname else use False; if the first column contains marker expression values then set this to False
+
+Warning: When using loadModel=True and loadSession='[path of directory with sessions]', any *_labeld_expr.csv file with the same name will be overwritten. Make sure to backup these files.
+
+```
+
+### Starting CyAnno
 
 ### Methods
 CyAnno uses three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. 
 
-## Starting CyAnno
+
 
 ## Saving session and reusing CyAnno Models
 Once CyAnno is trained successfully, the output directory ('outdir' argument) contains all the essential models and settings. 
