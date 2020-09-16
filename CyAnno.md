@@ -94,6 +94,8 @@ cellCount = 20			## For a given cell type, the minimum number of cells that shou
 
 index_col = False 		## [False or 0; when CSV used instead of FCS] rownames in Marker expression CSV file to be considered or not ; 0 means the first column will be used for row name else use False; if the first column contains marker expression values then set this to False
 
+Note: Please use quotes wherever applicable.
+
 Warning: When using loadModel=True and loadSession='[path of the directory with sessions]', any *_labeld_expr.csv file with the same name will be overwritten. Make sure to back up these files.
 
 ```
