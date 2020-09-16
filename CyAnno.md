@@ -20,27 +20,27 @@ Using state-of-the-art machine learning algorithms, CyAnno will learn the marker
 It essentially requires three inputs:
 1. **Training dataset**: CyAnno requires two files for training the models:
   
-      a.) **[Hand-gated]** Table of FCS/CSV file(s), each representing a cell type manually gated from clean pool of live cells (non-debris; non-doublets). This is provided to CyAnno as a three column csv file:
+      a.) **[Hand-gated]** Table of FCS/CSV file(s), each representing a cell type manually gated from clean pool of live cells (non-debris; non-doublets). This is provided to CyAnno as a three-column CSV file:
 
     Column 1: Path of FCS/CSV manually gated file from a live cell sample.
 
-    Column 2: Name of the cell type. You can choose any name of the celltype. However, the name must be exactly the same for the FCS/CSV files representing the given cell type.
+    Column 2: Name of the cell type. You can choose any name of the cell type. However, the name must be exactly the same for the FCS/CSV files representing the given cell type.
 
     Column 3: Identifier of the training sample from which the given FCS file is manually gated. All the cell types manually gated from a given sample will have the same value of column 3. 
 
     Example file can be found in **_example/handgated.csv_**
   
-      b.) **[All live cells]** Table of original FCS/CSV file(s) with all the live cells that were used for manual gating the cell types. The algorithm uses these cells to find out cells that are not part of any of the gated cell type, i.e. 'ungated' cells (only if Findungated=True). It contains only the live cells (non-debris; no dublets). This is subjected to CyAnno as a two column csv file:
+      b.) **[All live cells]** Table of original FCS/CSV file(s) with all the live cells that were used for manual gating the cell types. The algorithm uses these cells to find out cells that are not part of any of the gated cell type, i.e. 'ungated' cells (only if Findungated=True). It contains only the live cells (non-debris; no dublets). This is subjected to CyAnno as a two-column CSV file:
 
     Column 1: Path of FCS/CSV file with live cells (non-debris; non-doublets).
 
-    Column 2: Identifier of the training sample. Since, the sample is also used for manual gating to generate training dataset, the identifier must match with one of the identifier in column 3 of [Hand-gated] training dataset, indicating the name of hand-gated FCS files it is contributing.
+    Column 2: Identifier of the training sample. Since the sample is also used for manual gating to generate training dataset, the identifier must match with one of the identifiers in column 3 of [Hand-gated] training dataset, indicating the name of hand-gated FCS files it is contributing.
 
     Example file can be found in **_example/LivecellsTraining.csv_**
 
 Note: From each training sample, all the given cell types must be hand-gated.
   
-2. **Unlabelled dataset**: Table of FCS/CSV file(s) that are required to be labelled. These are the CyTOF samples (clean live cells: non-debris; non-doublets etc) for which you need to predict cell labels from one of the gated cell types. The input file format is same as [All live cells]. This is a two column csv file:
+2. **Unlabelled dataset**: Table of FCS/CSV file(s) that are required to be labelled. These are the CyTOF samples (clean live cells: non-debris; non-doublets etc) for which you need to predict cell labels from one of the gated cell types. The input file format is same as [All live cells]. This is a two-column CSV file:
 
     Column 1: Path of FCS/CSV file with live cells (non-debris; non-doublets) which will be cell labelled by CyAnno.
 
@@ -56,6 +56,7 @@ Fortunately, CyAnno does not require much tuning of the input parameters as it a
 All parameters discussed so far need to be set within the CyAnno.py file. Open this python script in any text editor (e.g. nano or gedit). 
 In the editor, change the values of the argument of your choice. These arguments are defined as:
 ```
+### Muti-Center dataset, included in example directory with CyAnno ###
 ##### Mandatory ######
 handgatedFileinfo='example/Handgated.csv' 		## [Mandatory] hand-gated cells to be used for training
 LiveFileinfo= 'example/LivecellsTraining.csv'    	## [Mandatory] All Live cells of the samples used for handgating (i.e. training)
@@ -74,24 +75,24 @@ loadModel = False  		## When using previously generated models, this needs to be
 
 postProbThresh=0.5  		## [0.0 to 1.0] Posterior Prob. threshold; if mLDA method is used then the recommended value is 0.4 else the default 0.5 should be appropriate; for higher stringency increase this threshold (maximum is 1.0)
 
-Findungated = True  		## Logical; if True then 'ungated' cells will be predicted. However, original sample ID (live cells) must be present in LiveFileinfo.
+Findungated = True  		## Logical; if True then 'ungated' cells will be predicted. However, the original sample ID (live cells) must be present in LiveFileinfo.
 		    		## if False then any of ungated cells will not be CALCULATED in training/testing (aka model generation);  though they will still be identified/labelled in the unlabeled dataset.
-	            		## [False] if you already have ungated population (as FCS/CSV file(s)) and you don’t want the program to re-calculate the ungated cells then set it to False.
-## Note: In most cases, this should remain set to True. If user already have them in training dataset, Ungated cells will not predicted for those samples.
+	            		## [False] if you already have an ungated population (as FCS/CSV file(s)) and you don’t want the program to re-calculate the ungated cells then set it to False.
+                                ## Note: In most cases, this should remain set to True. If the user already has them in the training dataset, Ungated cells will not be predicted for those samples.
 						
-normalizeCell=True 		## Logical; if True arcsine transformation with cofactor (set in next parameter) will we used to normalize both the hand-gated and unlabeled cell expression files.
+normalizeCell=True 		## Logical; if True arcsine transformation with the cofactor (set in next parameter) will we used to normalize both the hand-gated and unlabeled cell expression files.
 
 cofactor=5.0 			## valid only when normalizecell == True; this is the cofactor for arcsin transformation of raw expression values.
 
 header = 'infer' 		## 'infer' or 'None' ; does all the input csv files (LiveFileinfo, unlabelledDataset and handgatedFileinfo) contain header. infer means 'yes' otherwise its None.
 
-nlandMarks = 10 		## number of landmarks cells you need from each cell type. [default 10] good enough for most studies; higher value means more neighbouring cells; improves training but reduce execution speed.
+nlandMarks = 10 		## number of landmarks cells you need from each cell type. [default 10] good enough for most studies; a higher value means more neighbouring cells; improves training but reduce execution speed.
 
 cellCount = 20			## For a given cell type, the minimum number of cells that should be present in the entire training dataset.
 
-index_col = False 		## [False or 0; when CSV used instead of FCS] rownames in Marker expression csv file to be considered or not ; 0 means first column will be used for rowname else use False; if the first column contains marker expression values then set this to False
+index_col = False 		## [False or 0; when CSV used instead of FCS] rownames in Marker expression CSV file to be considered or not ; 0 means the first column will be used for row name else use False; if the first column contains marker expression values then set this to False
 
-Warning: When using loadModel=True and loadSession='[path of directory with sessions]', any *_labeld_expr.csv file with the same name will be overwritten. Make sure to backup these files.
+Warning: When using loadModel=True and loadSession='[path of the directory with sessions]', any *_labeld_expr.csv file with the same name will be overwritten. Make sure to back up these files.
 
 ```
 
