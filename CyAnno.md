@@ -51,8 +51,17 @@ Note: From each training sample, all the given cell types must be hand-gated.
 3. **Lineage markers**: Marker names which were used for manually gating the given cell types.
 
 ## Configuring CyAnno parameters
-Fortunately, CyAnno does not require much tuning of the input parameters, 
+Fortunately, CyAnno does not require much tuning of the input parameters as it automatically tunes the machine learning hyperparameters it requires for model building. However, you can still customize CyAnno according to your needs by changing the values of the following parameters.
 
 ### Methods
-CyAnno uses three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyper-parameters are optimized using random grid search with cross validation analysis, wherein the large search space are defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. 
+CyAnno uses three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options for each ML algorithm. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combined the results of multiple base estimators and provide consensus results by majority voting approach. 
 
+## Starting CyAnno
+
+## Saving session and reusing CyAnno Models
+Once CyAnno is trained successfully, the output directory ('outdir' argument) contains all the essential models and settings. 
+To label a new set of FCS/CSV unlabeled live cells using the already saved models, simply edit the CyAnno.py 
+and create a new Unlabeled data (argument: 'unlabelledDataset') and set the path of session directory ('loadSession' argument) 
+as directory having the saved session (i.e. models_ and others_ directory).   
+
+Warning: Make sure to backup all the *_labelled_expr.csv files in the session directory, before reusing the session, since they will be overwritten.
