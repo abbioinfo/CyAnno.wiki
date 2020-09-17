@@ -1,13 +1,13 @@
 # Getting started
 
 ## Preparing data for analysis
-CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, it is expected you must first hand-gate all the mutually exclusive cell types you want to predict in your study. However, you may only need to hand-gate only a small subset of samples for hand-gating (e.g. one FCS file per cell type from every chosen sample). The choice of samples for hand-gating cell types is important. Ideally, we include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least three samples for hand-gating the desired cell types, e.g. top three samples with the highest number of live cells. However, you still have to generate a pool of live cells _for all the samples in your study_ (under the same settings), before choosing a subset of these samples for hand-gating.
+CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, all the desired cell types that you want to predict in your study must be first hand-gated. However, you may need to hand-gate only a small subset of samples for hand-gating. The choice of samples for hand-gating cell types is important. Ideally, we include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least three samples for hand-gating the desired cell types, e.g. top three samples with the highest number of live cells. However, you still have to gate live cells _for all the samples in your study_ (under the same settings), before choosing a subset of these samples for hand-gating.
  
 Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the marker expression features from every single cell and build a model for each cell type you hand-gated. Once models are built successfully, CyAnno will assign every single cell to one of the given cell type (or assign cell as ungated cell) in the **_unlabelled pool of live cells_**.
 
 ### Key considerations
  
-1. From each chosen sample, all the given cell types must be hand-gated.
+1. From each chosen sample, all the given cell types must be hand-gated. Thus, one FCS file per cell type from every sample chosen for training.
 
 2. Once hand-gated, no additional normalization or transformation must be performed on neither hand-gated FCS files nor live cell pool.
 
