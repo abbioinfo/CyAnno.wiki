@@ -9,7 +9,7 @@ Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the m
  
 1. From each sample that is chosen for training, all the given cell types must be hand-gated. 
 
-2. Once hand-gated, no additional normalization or transformation must be performed on neither hand-gated FCS files nor live cell pool.
+2. Once hand-gated, no additional normalization or transformation must be performed on any of the file.
 
 3. The clean live cells of **_training samples_** as well as **_unlabelled FCS_** must be gated under the same settings.
 
