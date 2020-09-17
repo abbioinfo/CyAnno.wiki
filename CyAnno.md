@@ -22,9 +22,7 @@ Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the m
 It essentially requires three inputs:
 1. **Training dataset**: CyAnno requires two files for training the models:
   
-      a.) **[Hand-gated]** Table of FCS/CSV file(s), each representing a cell type manually gated from one training sample. Thus, one FCS file per cell type from every sample chosen for training.
-***
- This is provided to CyAnno as a three-column CSV file:
+      a.) **[Hand-gated]** Table of FCS/CSV file(s), each representing a cell type manually gated from one training sample. Thus, one FCS file per cell type from every sample chosen for training. This is provided to CyAnno as a three-column CSV file:
 
     Column 1: Path of FCS/CSV manually gated file from a live cell sample.
 
