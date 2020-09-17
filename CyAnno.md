@@ -11,7 +11,7 @@ Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the m
 
 2. Once hand-gated, no additional normalization or transformation must be performed on any of the file.
 
-3. The clean live cells of **_training samples_** as well as **_unlabelled samples** must be gated under the same settings.
+3. The clean live cells of **_training samples_** as well as **_unlabelled samples_** must be gated under the same settings.
 
 4. If your study includes samples from different stimulations, then we recommend to not train using samples with strong stimulation that can lead to aberrant marker expression profile.
 
