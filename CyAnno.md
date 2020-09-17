@@ -15,7 +15,7 @@ Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the m
 
 4. If your study includes samples from different stimulations, then we recommend to not train using samples with strong stimulation that can lead to aberrant marker expression profile.
 
-5. A unique advantage of CyAnno is that, you may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells need to predicted for downstream analysis.
+5. A unique advantage of CyAnno is that, you may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells are required to be predicted for downstream analysis.
 
 
 ## Inputs and file format
