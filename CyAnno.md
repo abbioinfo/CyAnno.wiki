@@ -134,7 +134,7 @@ depends upon:
 * Number of cell types. 
 
 
-## Saving session and reusing CyAnno Models
+## Saving session and reusing CyAnno models
 Once CyAnno is trained successfully, the output directory ('outdir' argument) contains all the essential models and settings. 
 To label a new set of FCS/CSV unlabeled live cells using the already saved models, simply edit the CyAnno.py 
 and define the path of new Unlabeled data (argument: 'unlabelledDataset') and define the path of session directory ('loadSession' argument) 
