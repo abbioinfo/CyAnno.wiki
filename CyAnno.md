@@ -42,11 +42,11 @@ It essentially requires three inputs:
 
 Note: From each training sample, all the given cell types must be hand-gated.
   
-2. **Unlabelled dataset**: Table of FCS/CSV file(s) that are required to be labelled. These are the CyTOF samples (clean live cells: non-debris; non-doublets etc) for which you need to predict cell labels from one of the gated cell types. The input file format is same as [All live cells]. This is a two-column CSV file:
+2. **Unlabelled dataset**: Table of FCS/CSV file(s) that are required to be labelled. These are the CyTOF samples (clean live cells: non-debris; non-doublets etc) in which you need to predict cell labels from one of the gated cell types. The input file format is the same as [All live cells]. This is a two-column CSV file:
 
     Column 1: Path of FCS/CSV file with live cells (non-debris; non-doublets) which will be cell labelled by CyAnno.
 
-    Column 2: Identifier of the sample. This Identifier can be any unique name assigned to each sample. The name of the output labelled CSV file will be this identifier.
+    Column 2: Identifier of the sample. This Identifier can be any unique name assigned to each sample. The identifier will be used as the prefix of the file name of output labelled CSV file.
 
     Example file can be found in **_example/Livecells.csv_**
 
