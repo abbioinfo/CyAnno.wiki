@@ -40,7 +40,7 @@ It essentially requires three inputs:
 
     Example file can be found in **_example/LivecellsTraining.csv_**
 
-Note: From each training sample, all the given cell types must be hand-gated.
+  Note: From each training sample, all the given cell types must be hand-gated.
   
 2. **Unlabelled dataset**: Table of FCS/CSV file(s) that are required to be labelled. These are the CyTOF samples (clean live cells: non-debris; non-doublets etc) in which you need to predict cell labels from one of the gated cell types. The input file format is the same as [All live cells]. This is a two-column CSV file:
 
