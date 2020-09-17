@@ -1,17 +1,17 @@
 # Getting started
 
 ## Preparing data for analysis
-CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, all the desired cell types that you want to predict in your study must be first hand-gated. However, you may need to hand-gate only a small subset of samples for hand-gating. The choice of samples for hand-gating cell types is important. Ideally, we include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least three samples for hand-gating the desired cell types, e.g. top three samples with the highest number of live cells. However, you still have to gate live cells _for all the samples in your study_ (under the same settings), before choosing a subset of these samples for hand-gating.
+CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, all the desired cell types that you want to predict in your study must be first hand-gated. However, you may need to hand-gate only a small subset of samples for hand-gating from live cells (non-debris; non-doublets). The choice of samples for hand-gating cell types is important. Ideally, we include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least three samples for hand-gating the desired cell types, e.g. top three samples with the highest number of live cells.
  
-Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the marker expression features from every single cell and build a model for each cell type you hand-gated. Once models are built successfully, CyAnno will assign every single cell to one of the given cell type (or assign cell as ungated cell) in the **_unlabelled pool of live cells_**.
+Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the marker expression features from every single cell and build a model for each cell type you hand-gated. Once models are built successfully, CyAnno will assign every single live cell to one of the given cell type (or assign cell as ungated cell) in the **_unlabelled FCS files_** (see below).
 
 ### Key considerations
  
-1. From each chosen sample, all the given cell types must be hand-gated. Thus, one FCS file per cell type from every sample chosen for training.
+1. From each sample that is chosen for training, all the given cell types must be hand-gated. 
 
 2. Once hand-gated, no additional normalization or transformation must be performed on neither hand-gated FCS files nor live cell pool.
 
-3. The **_unlabelled pool of live cells_** must be generated under the same settings, as live cell pool of the training dataset.
+3. The **_unlabelled FCS_**, (see below) contains the clean live cells (i.e. non-debris; non-doublets) gated under the same settings as live cells of the training dataset.
 
 4. If your study includes samples from different stimulations, then we recommend to not train using samples with strong stimulation that can lead to aberrant marker expression profile.
 
@@ -22,7 +22,9 @@ Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the m
 It essentially requires three inputs:
 1. **Training dataset**: CyAnno requires two files for training the models:
   
-      a.) **[Hand-gated]** Table of FCS/CSV file(s), each representing a cell type manually gated from clean pool of live cells (non-debris; non-doublets). This is provided to CyAnno as a three-column CSV file:
+      a.) **[Hand-gated]** Table of FCS/CSV file(s), each representing a cell type manually gated from one training sample. Thus, one FCS file per cell type from every sample chosen for training.
+***
+ This is provided to CyAnno as a three-column CSV file:
 
     Column 1: Path of FCS/CSV manually gated file from a live cell sample.
 
