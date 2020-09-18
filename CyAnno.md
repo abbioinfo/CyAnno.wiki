@@ -1,7 +1,7 @@
 # Getting started
 
 ## Preparing data for analysis
-CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, all the desired cell types that you want to predict in your study must be first hand-gated. However, you may need to hand-gate only a small subset of **_training samples_** containing live cells (non-debris; non-doublets). The choice of samples for hand-gating cell types is important. Ideally, we include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least three training samples for hand-gating the desired cell types, e.g. top three samples with the highest number of live cells.
+CyAnno is especially useful for large scale studies in which it can be used to label the cell type of every single live cell. To do that, CyAnno needs training data to first learn the features/properties of each cell type. Therefore, all the desired cell types that you want to predict in your study must be first hand-gated. However, you may need to hand-gate only a small subset of **_training samples_** containing live cells (non-debris; non-doublets). The choice of samples for hand-gating cell types is important. Ideally, you should include at least one sample from each "Batch" (e.g. date of data processing) and/or stimulation (if any). If your study has only one group and all samples are processed under the same Batch, choose at least three training samples for hand-gating the desired cell types, e.g. top three samples with the highest number of live cells.
  
 Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the marker expression features from every single cell and build a model for each cell type you hand-gated. Once models are built successfully, CyAnno will assign every single live cell to one of the given cell type (or assign cell as ungated cell) in the **_unlabelled FCS file_** of live cells (non-debris; non-doublets; see below).
 
@@ -9,13 +9,13 @@ Using state-of-the-art Machine Learning (ML) algorithms, CyAnno will learn the m
  
 1. From each sample that is chosen for training, all the given cell types must be hand-gated. 
 
-2. Once hand-gated, no additional normalization or transformation must be performed on any of the file.
+2. Once hand-gated, no additional normalization or transformation must be performed on any of the files.
 
-3. The clean live cells of **_training samples_** as well as **_unlabelled samples_** must be gated under the same settings.
+3. The clean live cells of **_training samples_** as well as **_unlabelled samples_** must be gated using the same strategy and settings.
 
-4. If your study includes samples from different stimulations, then we recommend to not train using samples with strong stimulation that can lead to aberrant marker expression profile.
+4. If your study includes samples from different stimulations, we recommend to not train using samples with strong stimulation that can lead to aberrant marker expression profiles.
 
-5. A unique advantage of CyAnno is that, you may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells are required to be predicted for downstream analysis.
+5. A unique advantage of CyAnno is that you may even hand-gate only one cell type for training. This is useful for hypothesis-driven studies, in which only a small subset of well-defined cells are required to be predicted for downstream analysis.
 
 
 ## Inputs and file format
@@ -26,19 +26,19 @@ It essentially requires three inputs:
 
     Column 1: Path of FCS/CSV manually gated file from a live cell sample.
 
-    Column 2: Name of the cell type. You can choose any name of the cell type. However, the name must be exactly the same for the FCS/CSV files representing the given cell type.
+    Column 2: Name of the cell type. You can choose any name of the cell type. However, the name must be exactly the same for all FCS/CSV files representing the given cell type.
 
-    Column 3: Identifier of the training sample from which the given FCS file is manually gated. All the cell types manually gated from a given sample will have the same value of column 3. 
+    Column 3: Identifier of the training sample from which the given FCS/CSV file is manually gated. All the cell types manually gated from a given sample will have the same value of column 3. 
 
-    Example file can be found in **_example/handgated.csv_**
+    An example file can be found in **_example/handgated.csv_**
   
-      b.) **[All live cells]** Table of original FCS/CSV file(s) with all the live cells that were used for manual gating the cell types. The algorithm uses these cells to find out cells that are not part of any of the gated cell type, i.e. 'ungated' cells (only if Findungated=True). It contains only the live cells (non-debris; no dublets). This is subjected to CyAnno as a two-column CSV file:
+      b.) **[All live cells]** Table of original FCS/CSV file(s) with all the live cells that were used for manual gating the cell types. The algorithm uses these cells to find out cells that are not part of any of the gated cell types, i.e. 'ungated' cells (only if Findungated=True). It contains only the live cells (non-debris; no doublets). This is subjected to CyAnno as a two-column CSV file:
 
     Column 1: Path of FCS/CSV file with live cells (non-debris; non-doublets).
 
     Column 2: Identifier of the training sample. Since the sample is also used for manual gating to generate training dataset, the identifier must match with one of the identifiers in column 3 of [Hand-gated] training dataset, indicating the name of hand-gated FCS files it is contributing.
 
-    Example file can be found in **_example/LivecellsTraining.csv_**
+    An example file can be found in **_example/LivecellsTraining.csv_**
 
     Note: From each training sample, all the given cell types must be hand-gated.
   
@@ -48,7 +48,7 @@ It essentially requires three inputs:
 
     Column 2: Identifier of the sample. This Identifier can be any unique name assigned to each sample. The identifier will be used as the prefix of the file name of output labelled CSV file.
 
-    Example file can be found in **_example/Livecells.csv_**
+    An example file can be found in **_example/Livecells.csv_**
 
 3. **Lineage markers**: Marker names which were used for manually gating the given cell types.
 
@@ -61,10 +61,10 @@ In the editor, change the values of the argument of your choice. These arguments
 ### Muti-Center dataset, included in example directory with CyAnno ###
 ##### Mandatory ######
 handgatedFileinfo='example/Handgated.csv' 		## [Mandatory] hand-gated cells to be used for training
-LiveFileinfo= 'example/LivecellsTraining.csv'    	## [Mandatory] All Live cells of the samples used for handgating (i.e. training)
+LiveFileinfo= 'example/LivecellsTraining.csv'    	## [Mandatory] All Live cells of the samples used for hand-gating (i.e. training)
 unlabelledDataset= 'example/Livecells.csv'    		## [Mandatory] All Live cells to be used for annotation, i.e. for cell type identification
 relevantMarkers = ["0","1","2","3","4","5","6","7"] 	## [Mandatory] lineage markers used for hand-gated; based on column names in FCS/CSV file  
-outdir = 'MultCent' 					## [Mandatory when loadModel=False] user-defined directory name. After successfull execution of CyAnno, this directory would have session files (i.e models_ and others_) and labelled CSV file (*_labelled_expr.csv).
+outdir = 'MultCent' 					## [Mandatory when loadModel=False] user-defined directory name. After successful execution of CyAnno, this directory would have session files (i.e models_ and others_) and labelled CSV file (*_labelled_expr.csv).
 loadSession = '' 					## [optional; Mandatory when loadModel=True] if the user wants to reuse the previously built models/training, the name of directory having all the session files needs to be provided here.
 
 
@@ -86,9 +86,9 @@ normalizeCell=True 		## Logical; if True arcsine transformation with the cofacto
 
 cofactor=5.0 			## valid only when normalizecell = True; this is the cofactor for arcsin transformation of raw expression values.
 
-header = 'infer' 		## 'infer' or 'None' ; does all the input csv files (LiveFileinfo, unlabelledDataset and handgatedFileinfo) contain header. infer means 'yes' otherwise its None.
+header = 'infer' 		## 'infer' or 'None' ; do all the input CSV files (LiveFileinfo, unlabelledDataset and handgatedFileinfo) contain headers. infer means 'yes' otherwise its None.
 
-nlandMarks = 10 		## number of landmarks cells you need from each cell type. [default 10] good enough for most studies; a higher value means more neighbouring cells; improves training but reduce execution speed.
+nlandMarks = 10 		## number of landmarks cells you need from each cell type. [default 10] good enough for most studies; a higher value means more neighboring cells; improves training but reduce execution speed.
 
 cellCount = 20			## For a given cell type, the minimum number of cells that should be present in the entire training dataset.
 
@@ -101,7 +101,7 @@ Warning: When using loadModel=True and loadSession='[path of the directory with 
 ```
 
 ### **_Method_**
-One of the most important argument in CyAnno is 'method' argument, which helps the user decide which ML algorithm CyAnno must use for learning the features of cell types. CyAnno offers three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combine the results of multiple base estimators and provide consensus results by majority voting approach. If time is not a constraint, we recommend method='e' otherwise method='x' should be good for most of the studies.  
+One of the most important argument in CyAnno is the 'method' argument, which helps the user decide which ML algorithm CyAnno must use for learning the features of cell types. CyAnno offers three different ML algorithms for building prediction models, i.e. extreme gradient boosting (XGboost; fastest), Multi-Layer Perceptron (MLP; slow) and Support Vector Machine (SVM; very slow). For each of the ML algorithms, the hyperparameters are optimized using a random grid search with cross-validation analysis, wherein the large search space is defined for different parameter options. These algorithms can be called independently or they all can be used together for predicting cell labels using an ensemble model (very slow but less likely to build overfit model), which combines the results of multiple base estimators and provides consensus results by majority voting approach. If time is not a constraint, we recommend method='e' otherwise method='x' should be good for most of the studies.  
 
 ## Starting CyAnno
 Once all the required parameters and arguments, including path to the input, are specified in 'CyAnno.py', CyAnno can be executed from the working directory as:
@@ -115,7 +115,7 @@ Please make sure that all the FCS/CSV and input files are accessible from the wo
 
 In the output directory ([example](https://github.com/abbioinfo/ExpectedOutputs/tree/master/Multi_center_Expected_output)), CyAnno will generate the following files and folders:
 
-1. *_labelled_expr.csv: These are the labelled CSV file, in which, for each cell/row, the last column contains the name of the cell type predicted by CyAnno. Here, * is the identifier used in column 2 of Unlabelled data.
+1. *_labelled_expr.csv: These are the labelled CSV files, in which, for each cell/row, the last column contains the name of the cell type predicted by CyAnno. Here, * is the identifier used in column 2 of Unlabelled data.
 
 2. models_: Directory containing all the machine learning models generated by CyAnno for each cell type.
 
