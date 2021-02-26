@@ -50,7 +50,14 @@ It essentially requires three inputs:
 
     An example file can be found in **_example/Livecells.csv_**
 
-3. **Lineage markers**: CyAnno expects the user-defined list of lineage or discriminant marker names which were used for manually gating the given cell types. The choice of lineage markers is critical and, in theory, should be based on the markers used for manual gating.
+3. **Lineage markers**: CyAnno expects the user-defined list of lineage or discriminant marker names which were used for manually gating the given cell types. The choice of lineage markers is critical and, in theory, should be based on the markers used for manual gating. If you have CSV file, then its the list of column name (header name) for the columns (or markers) you want to use as lineage markers. If you have FCS files, then you can find marker names in FCS file using following commands. 
+Note: All FCS files must have same marker names and panel. CyAnno will get confuse if any two FCS files are produced using different panels or marker names.
+
+```
+python getMarkerName.py PATH_TO_ANY_ONE_FCS_FILE
+
+```  
+The above command will give you list of marker names, Choose your set of lineage markers and write it within CyAnno.py
 
 ### Configuring CyAnno parameters
 Fortunately, CyAnno does not require much tuning of the input parameters as it automatically tunes the ML hyperparameters it requires for model building. However, you can still customize CyAnno according to your needs by changing the values of the following parameters. 
