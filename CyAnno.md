@@ -57,7 +57,10 @@ Note: All FCS files must have same marker names and panel. CyAnno will get confu
 ```
 python getMarkerName.py PATH_TO_ANY_ONE_FCS_FILE
 ```  
-The above command will give you list of marker names, Choose your set of lineage markers and write it within CyAnno.py
+The above command will give you list of marker names. Choose your set of lineage markers and write it within CyAnno.py as:
+```
+relevantMarkers = ['Lineage Marker 1','Lineage Marker 2'.....,'Lineage Marker n']
+```
 
 ### Configuring CyAnno parameters
 Fortunately, CyAnno does not require much tuning of the input parameters as it automatically tunes the ML hyperparameters it requires for model building. However, you can still customize CyAnno according to your needs by changing the values of the following parameters. 
