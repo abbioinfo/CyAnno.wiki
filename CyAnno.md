@@ -55,7 +55,6 @@ Note: All FCS files must have same marker names and panel. CyAnno will get confu
 
 ```
 python getMarkerName.py PATH_TO_ANY_ONE_FCS_FILE
-
 ```  
 The above command will give you list of marker names, Choose your set of lineage markers and write it within CyAnno.py
 
